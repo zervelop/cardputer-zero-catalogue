@@ -113,9 +113,13 @@ def validate_entry(entry):
     require(entry["target"] == TARGET, f"{app}: unsupported architecture")
     require(entry["package_format"] == FORMAT, f"{app}: unsupported package format")
     repo = REPOSITORIES[app]
-    url = (f"https://github.com/hydro-workshop/{repo}/releases/download/"
-           f"v{version}/{repo}-{version}-{TARGET}.tar.gz")
-    require(entry["url"] == url, f"{app}: expected exact versioned release URL {url}")
+    urls = {
+        f"https://github.com/{org}/{repo}/releases/download/"
+        f"v{version}/{repo}-{version}-{TARGET}.tar.gz"
+        for org in ("hydro-workshop", "zervelop")
+    }
+    require(type(entry["url"]) is str and entry["url"] in urls,
+            f"{app}: expected exact versioned release URL")
     require(integer(entry["size"], 1, MAX_ASSET), f"{app}: invalid asset size")
     require(hex_digest(entry["sha256"]), f"{app}: invalid SHA-256")
     return app

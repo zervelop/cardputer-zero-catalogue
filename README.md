@@ -2,7 +2,7 @@
 
 Hydro Workshop curates this feed for Cardputer Zero on Fedora AArch64. Review one
 JSON file per app in [apps](apps/). The device fetches a single signed index at
-[v1/index.json](https://hydro-workshop.github.io/cardputer-zero-catalogue/v1/index.json)
+[v1/index.json](https://cpzstore.zerv.top/v1/index.json)
 once Pages is enabled. Each package lives in its own app repository's public
 GitHub Releases. The production source currently has zero entries.
 
@@ -112,4 +112,4 @@ The local CI configuration is available as `ci/github-actions-check.example.yml`
 
 ### Stable catalogue domain
 
-Current Store versions use https://cpzstore.zerv.top/v1/index.json. The read-only Cloudflare Worker in `ops/cpzstore-worker.js` forwards only this path to GitHub Pages without modifying the signed bytes. The old address continues to serve clients while they update. The signed feed identifier and trust keys stay unchanged.
+Current Store versions use https://cpzstore.zerv.top/v1/index.json. The read-only Cloudflare Worker in `ops/cpzstore-worker.js` forwards only this path to GitHub Pages without modifying the signed bytes. Clients using the old Pages address need a Store upgrade. The signed feed identifier and trust keys stay unchanged.
