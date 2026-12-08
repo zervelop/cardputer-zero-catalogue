@@ -109,3 +109,7 @@ GitHub Pages and production trust provisioning require a separate authorized
 launch. The staging layout is also directly servable with any static server.
 
 The local CI configuration is available as `ci/github-actions-check.example.yml`. Run the tests above before publishing.
+
+### Stable catalogue domain
+
+Current Store versions use https://cpzstore.zerv.top/v1/index.json. The read-only Cloudflare Worker in `ops/cpzstore-worker.js` forwards only this path to GitHub Pages without modifying the signed bytes. The old address continues to serve clients while they update. The signed feed identifier and trust keys stay unchanged.
